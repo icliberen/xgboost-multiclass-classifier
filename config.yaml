@@ -1,0 +1,52 @@
+# ─────────────────────────────────────────────
+# Project Configuration
+# ─────────────────────────────────────────────
+
+random_state: 777
+
+paths:
+  train_features: "X_train.csv"
+  train_labels: "y_train.csv"
+  model_file: "model.ubj"
+  metadata_file: "model_metadata.json"
+  plots_dir: "plots"
+
+preprocessing:
+  feature_columns: ["x1", "x2", "x3", "x4"]
+  medians:
+    x1: -0.0063448448419451495
+    x2: 29.723466658654885
+    x3: 2472.0620640620873
+    x4: 0.5114326911209858
+  clip_min:
+    x1: -1.5919788505218186
+    x2: -1593.728759814356
+    x3: -156.81743443626368
+    x4: 0.0001249065371936
+  clip_max:
+    x1: 1.7392599594007463
+    x2: 1677.9847250603314
+    x3: 5107.321727266959
+    x4: 0.9999472574545336
+  enable_feature_engineering: true
+
+xgboost:
+  objective: "multi:softprob"
+  num_class: 3
+  eval_metric: "mlogloss"
+  n_estimators: 800
+  max_depth: 8
+  learning_rate: 0.03
+  subsample: 0.90
+  colsample_bytree: 0.90
+  min_child_weight: 2
+  reg_lambda: 2.0
+  reg_alpha: 0.05
+
+cross_validation:
+  n_splits: 5
+  n_repeats: 3
+
+tuning:
+  n_trials: 100
+  timeout: 600  # seconds

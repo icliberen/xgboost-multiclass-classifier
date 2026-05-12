@@ -24,3 +24,7 @@ Thumbs.db
 
 # Output
 X_test_preprocessed.csv
+predictions.csv
+best_params.json
+comparison_results.json
+plots/
